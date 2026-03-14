@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Submissions</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<h3 class="text-center mb-4">Visitor Submissions</h3>
+
+<a href="assign-js-ad-ess.html" class="btn btn-primary mb-3">Back to Form</a>
+
+<input type="text" id="search" class="form-control mb-3" placeholder="Search by Name or Date">
+
+<table class="table table-bordered table-striped">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Aadhar</th>
+<th>Address</th>
+<th>Check In</th>
+<th>Check Out</th>
+<th>Adults</th>
+<th>Purpose</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<p id="noData" class="text-center text-danger"></p>
+
+</div>
+
+<script>
+
+class SubmissionViewer{
+
+constructor(){
+
+this.tableBody=document.getElementById("tableBody")
+this.search=document.getElementById("search")
+this.noData=document.getElementById("noData")
+
+this.data=JSON.parse(localStorage.getItem("visitors")) || []
+
+this.renderTable(this.data)
+
+this.search.addEventListener("input",()=>{
+this.filterData()
+})
+
+}
+
+renderTable(data){
+
+this.tableBody.innerHTML=""
+
+if(data.length===0){
+this.noData.innerText="No data found"
+return
+}
+
+this.noData.innerText=""
+
+data.forEach(item=>{
+
+let row=`<tr>
+<td>${item.name}</td>
+<td>${item.phone}</td>
+<td>${item.email}</td>
+<td>${item.aadhar}</td>
+<td>${item.address}</td>
+<td>${item.checkin}</td>
+<td>${item.checkout}</td>
+<td>${item.adults}</td>
+<td>${item.purpose}</td>
+</tr>`
+
+this.tableBody.innerHTML+=row
+
+})
+
+}
+
+filterData(){
+
+let value=this.search.value.toLowerCase()
+
+let filtered=this.data.filter(item=>{
+return item.name.toLowerCase().includes(value) || 
+       item.checkin.includes(value) || 
+       item.checkout.includes(value)
+})
+
+this.renderTable(filtered)
+
+}
+
+}
+
+new SubmissionViewer()
+
+</script>
+
+</body>
+</html>
